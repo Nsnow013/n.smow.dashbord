@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>N.Snow - Status do Equipamento</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: transparent !important;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ÁREA DO CARD */
+
+.card {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 28px;
+
+    border-radius: 22px;
+
+    background: #071522;
+
+    border: 1px solid rgba(101, 220, 255, 0.20);
+
+    box-shadow:
+        0 0 25px rgba(0, 180, 255, 0.08),
+        inset 0 0 20px rgba(0, 180, 255, 0.03);
+
+    color: #ffffff;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+/* DETALHE AZUL NO CANTO */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #65dcff,
+        transparent
+    );
+
+    opacity: 0.8;
+}
+
+/* TÍTULO */
+
+.title {
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #8aa7b8;
+
+    margin-bottom: 16px;
+}
+
+/* PORCENTAGEM */
+
+.percentage {
+    font-size: 64px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    color: #65dcff;
+
+    text-shadow:
+        0 0 18px rgba(101, 220, 255, 0.25);
+}
+
+/* STATUS */
+
+.status {
+    margin-top: 10px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #65dcff;
+}
+
+/* BARRA */
+
+.bar-container {
+
+    width: 100%;
+
+    height: 10px;
+
+    margin-top: 26px;
+
+    background: #142532;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.bar {
+
+    height: 100%;
+
+    width: 80%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #168fc0,
+        #65dcff
+    );
+
+    box-shadow:
+        0 0 12px rgba(101, 220, 255, 0.5);
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease;
+}
+
+/* ESCALA */
+
+.bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    color: #69818f;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 450px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .percentage {
+        font-size: 52px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="card">
+
+    <div class="title">
+        Status do equipamento
+    </div>
+
+    <div
+        class="percentage"
+        id="percentage">
+        80%
+    </div>
+
+    <div
+        class="status"
+        id="status">
+        BOM
+    </div>
+
+    <div class="bar-container">
+
+        <div
+            class="bar"
+            id="bar">
+        </div>
+
+    </div>
+
+    <div class="bottom">
+
+        <span>0%</span>
+
+        <span>100%</span>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+   ALTERE SOMENTE ESTE NÚMERO
+   ================================================== */
+
+let valor = 80;
+
+
+/* ==================================================
+   NÃO PRECISA ALTERAR ABAIXO
+   ================================================== */
+
+const percentage =
+    document.getElementById("percentage");
+
+const bar =
+    document.getElementById("bar");
+
+const status =
+    document.getElementById("status");
+
+
+/* GARANTE QUE O VALOR FIQUE ENTRE 0 E 100 */
+
+valor = Math.max(
+    0,
+    Math.min(100, valor)
+);
+
+
+/* MOSTRA A PORCENTAGEM */
+
+percentage.textContent =
+    valor + "%";
+
+
+/* AJUSTA A BARRA */
+
+bar.style.width =
+    valor + "%";
+
+
+/* STATUS AUTOMÁTICO */
+
+if (valor <= 20) {
+
+    status.textContent =
+        "CRÍTICO";
+
+    status.style.color =
+        "#ff4d5a";
+
+    bar.style.background =
+        "#ff4d5a";
+
+}
+
+else if (valor <= 40) {
+
+    status.textContent =
+        "ATENÇÃO";
+
+    status.style.color =
+        "#ff9f43";
+
+    bar.style.background =
+        "#ff9f43";
+
+}
+
+else if (valor <= 60) {
+
+    status.textContent =
+        "REGULAR";
+
+    status.style.color =
+        "#ffd166";
+
+    bar.style.background =
+        "#ffd166";
+
+}
+
+else if (valor <= 80) {
+
+    status.textContent =
+        "BOM";
+
+    status.style.color =
+        "#65dcff";
+
+    bar.style.background =
+        "linear-gradient(90deg, #168fc0, #65dcff)";
+
+}
+
+else {
+
+    status.textContent =
+        "PERFEITO";
+
+    status.style.color =
+        "#42e695";
+
+    bar.style.background =
+        "#42e695";
+
+}
+
+</script>
+
+</body>
+</html>
